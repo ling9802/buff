@@ -1,52 +1,52 @@
-# ---------- 科研网站分流 (强制直连/学校流量) ----------
-# ---------- CNKI（知网） ----------
-DOMAIN-SUFFIX,cnki.net,DIRECT
-DOMAIN-SUFFIX,cnki.com.cn,DIRECT
+# NAS 局域网直连
+ip-cidr, 192.168.0.0/16, direct
+ip-cidr, 10.0.0.0/8, direct
+ip-cidr, 172.16.0.0/12, direct
 
-# ---------- IEEE（含 Xplore） ----------
-DOMAIN-SUFFIX,ieee.org,DIRECT
-DOMAIN-SUFFIX,ieeexplore.ieee.org,DIRECT
+# 科研网站分流（直连）
+# CNKI（知网）
+host-suffix, cnki.net, direct
+host-suffix, cnki.com.cn, direct
 
-# ---------- Elsevier / ScienceDirect ----------
-DOMAIN-SUFFIX,sciencedirect.com,DIRECT
-DOMAIN-SUFFIX,elsevier.com,DIRECT
+# IEEE（包括 Xplore）
+host-suffix, ieee.org, direct
 
-# ---------- Springer ----------
-DOMAIN-SUFFIX,springer.com,DIRECT
-DOMAIN-SUFFIX,springerlink.com,DIRECT
-DOMAIN-SUFFIX,link.springer.com,DIRECT
+# Elsevier / ScienceDirect
+host-suffix, sciencedirect.com, direct
+host-suffix, elsevier.com, direct
 
-# ---------- Nature ----------
-DOMAIN-SUFFIX,nature.com,DIRECT
+# Springer
+host-suffix, springer.com, direct
+host-suffix, springerlink.com, direct
 
-# ---------- AAAS / Science ----------
-DOMAIN-SUFFIX,science.org,DIRECT
+# Nature
+host-suffix, nature.com, direct
 
-# ---------- Wiley ----------
-DOMAIN-SUFFIX,wiley.com,DIRECT
-DOMAIN-SUFFIX,onlinelibrary.wiley.com,DIRECT
+# AAAS / Science
+host-suffix, science.org, direct
 
-# ---------- AGU ----------
-DOMAIN-SUFFIX,agu.org,DIRECT
+# Wiley
+host-suffix, wiley.com, direct
 
-# ---------- 国内教育/政务 ----------
-DOMAIN-SUFFIX,edu.cn,DIRECT
-DOMAIN-SUFFIX,gov.cn,DIRECT
+# AGU
+host-suffix, agu.org, direct
 
-# ---------- PNAS ----------
-DOMAIN-SUFFIX,pnas.org,DIRECT
+# 国内教育/政务
+host-suffix, edu.cn, direct
+host-suffix, gov.cn, direct
 
-# ---------- EGU系列 ----------
-DOMAIN-SUFFIX,copernicus.org,DIRECT
+# PNAS
+host-suffix, pnas.org, direct
 
-# ---------- ACS系列 ----------
-DOMAIN-SUFFIX,pubs.acs.org,DIRECT
+# EGU
+host-suffix, copernicus.org, direct
 
-DOMAIN-KEYWORD,appstorrent.ru,DIRECT
-DOMAIN-KEYWORD,adobe,REJECT
+# ACS
+host-suffix, pubs.acs.org, direct
 
-DOMAIN-KEYWORD,163.com,DIRECT
-
-DOMAIN-KEYWORD,tjupt.org,DIRECT
-
-DOMAIN-KEYWORD,xiaohongshu.com,DIRECT
+# 其他自定义规则
+host-keyword, appstorrent.ru, direct
+host-keyword, adobe, reject
+host-keyword, 163.com, direct
+host-keyword, tjupt.org, direct
+host-keyword, xiaohongshu.com, direct
