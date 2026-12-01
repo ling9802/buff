@@ -1,5 +1,6 @@
 name: Tailscale 内置节点
 desc: 在 Stash 中访问家里的群晖
+icon: "https://github.com/tailscale.png?size=128"
 
 proxies:
   - name: ts-main
