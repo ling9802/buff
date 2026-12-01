@@ -4,3 +4,9 @@ desc: 在 Stash 中访问家里的群晖
 proxies:
   - name: ts-main
     type: tailscale
+
+proxy-groups:
+  - name: 家里群晖
+    type: select
+    proxies:
+      - ts-main
