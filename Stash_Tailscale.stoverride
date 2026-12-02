@@ -1,5 +1,5 @@
-name: Tailscale 内置节点
-desc: 在 Stash 中访问家里的群晖
+name: Tailscale 与科研分流
+desc: 群晖连接、局域网与科研网站规则
 icon: "https://github.com/tailscale.png?size=128"
 
 proxies:
@@ -11,3 +11,35 @@ proxy-groups:
     type: select
     proxies:
       - ts-main
+
+# 覆写中的规则会添加到现有订阅规则之前。
+rules:
+  # NAS 和其他局域网地址直连。
+  - IP-CIDR,192.168.0.0/16,DIRECT,no-resolve
+  - IP-CIDR,10.0.0.0/8,DIRECT,no-resolve
+  - IP-CIDR,172.16.0.0/12,DIRECT,no-resolve
+
+  # 科研网站直连。
+  - DOMAIN-SUFFIX,cnki.net,DIRECT
+  - DOMAIN-SUFFIX,cnki.com.cn,DIRECT
+  - DOMAIN-SUFFIX,ieee.org,DIRECT
+  - DOMAIN-SUFFIX,sciencedirect.com,DIRECT
+  - DOMAIN-SUFFIX,elsevier.com,DIRECT
+  - DOMAIN-SUFFIX,springer.com,DIRECT
+  - DOMAIN-SUFFIX,springerlink.com,DIRECT
+  - DOMAIN-SUFFIX,nature.com,DIRECT
+  - DOMAIN-SUFFIX,science.org,DIRECT
+  - DOMAIN-SUFFIX,wiley.com,DIRECT
+  - DOMAIN-SUFFIX,agu.org,DIRECT
+  - DOMAIN-SUFFIX,edu.cn,DIRECT
+  - DOMAIN-SUFFIX,gov.cn,DIRECT
+  - DOMAIN-SUFFIX,pnas.org,DIRECT
+  - DOMAIN-SUFFIX,copernicus.org,DIRECT
+  - DOMAIN-SUFFIX,pubs.acs.org,DIRECT
+
+  # 其他自定义规则。
+  - DOMAIN-SUFFIX,appstorrent.ru,DIRECT
+  - DOMAIN-KEYWORD,adobe,REJECT
+  - DOMAIN-SUFFIX,163.com,DIRECT
+  - DOMAIN-SUFFIX,tjupt.org,DIRECT
+  - DOMAIN-SUFFIX,xiaohongshu.com,DIRECT
