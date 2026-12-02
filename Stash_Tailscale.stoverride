@@ -8,6 +8,7 @@ arguments:
     type: input
     title: 群晖的 Tailscale IPv4 地址
     description: 仅保存在当前设备，用于测速；公开文件不包含此地址
+    default: 100.64.0.1
     required: true
     max-length: 15
 
