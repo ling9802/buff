@@ -7,16 +7,13 @@ arguments:
   nas_ip:
     type: input
     title: 群晖的 Tailscale IPv4 地址
-    description: 仅保存在当前设备，用于测速；公开文件不包含此地址
-    default: 100.64.0.1
+    description: 仅保存在当前设备，用于群晖分流与测速
     required: true
     max-length: 15
 
 proxies:
   - name: ts-main
     type: tailscale
-    benchmark-url: 'http://${args.nas_ip}:5000/'
-    benchmark-timeout: 10
 
 proxy-groups:
   - name: 家里群晖
@@ -24,9 +21,11 @@ proxy-groups:
     proxies:
       - ts-main
 
-# 覆写中的规则会添加到现有订阅规则之前。
 rules:
-  # NAS 和其他局域网地址直连。
+  # 群晖地址通过 Tailscale 连接。
+  - 'IP-CIDR,${args.nas_ip}/32,家里群晖,no-resolve'
+
+  # 其他局域网地址直连。
   - IP-CIDR,192.168.0.0/16,DIRECT,no-resolve
   - IP-CIDR,10.0.0.0/8,DIRECT,no-resolve
   - IP-CIDR,172.16.0.0/12,DIRECT,no-resolve
