@@ -2,9 +2,20 @@ name: Tailscale 与科研分流
 desc: 群晖连接、局域网与科研网站规则
 icon: "https://github.com/tailscale.png?size=128"
 
+arguments-version: 1
+arguments:
+  nas_ip:
+    type: input
+    title: 群晖的 Tailscale IPv4 地址
+    description: 仅保存在当前设备，用于测速；公开文件不包含此地址
+    required: true
+    max-length: 15
+
 proxies:
   - name: ts-main
     type: tailscale
+    benchmark-url: 'http://${args.nas_ip}:5000/'
+    benchmark-timeout: 10
 
 proxy-groups:
   - name: 家里群晖
