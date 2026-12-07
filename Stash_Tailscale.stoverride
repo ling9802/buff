@@ -1,35 +1,7 @@
-name: Tailscale 与科研分流
-desc: 群晖连接、局域网与科研网站规则
-icon: "https://github.com/tailscale.png?size=128"
-
-arguments-version: 1
-arguments:
-  nas_ip:
-    type: input
-    title: 群晖的 Tailscale IPv4 地址
-    description: 仅保存在当前设备，用于群晖分流与测速
-    required: true
-    max-length: 15
-
-proxies:
-  - name: ts-main
-    type: tailscale
-
-proxy-groups:
-  - name: 家里群晖
-    type: select
-    proxies:
-      - ts-main
+name: 科研分流
+desc: 科研网站规则
 
 rules:
-  # 群晖地址通过 Tailscale 连接。
-  - 'IP-CIDR,${args.nas_ip}/32,家里群晖,no-resolve'
-
-  # 其他局域网地址直连。
-  - IP-CIDR,192.168.0.0/16,DIRECT,no-resolve
-  - IP-CIDR,10.0.0.0/8,DIRECT,no-resolve
-  - IP-CIDR,172.16.0.0/12,DIRECT,no-resolve
-
   # 科研网站直连。
   - DOMAIN-SUFFIX,cnki.net,DIRECT
   - DOMAIN-SUFFIX,cnki.com.cn,DIRECT
