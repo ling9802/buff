@@ -26,3 +26,8 @@ rules:
   - DOMAIN-SUFFIX,163.com,DIRECT
   - DOMAIN-SUFFIX,tjupt.org,DIRECT
   - DOMAIN-SUFFIX,xiaohongshu.com,DIRECT
+  # Web of Science (Clarivate)
+  - DOMAIN-SUFFIX,webofscience.com,DIRECT
+  - DOMAIN-SUFFIX,webofknowledge.com,DIRECT
+  - DOMAIN-SUFFIX,clarivate.com,DIRECT
+  - DOMAIN-SUFFIX,researcherid.com,DIRECT
