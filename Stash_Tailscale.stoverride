@@ -2,7 +2,7 @@ name: 科研分流
 desc: 科研网站规则
 
 rules:
-  # 科研网站直连。
+  # 科研网站直连
   - DOMAIN-SUFFIX,cnki.net,DIRECT
   - DOMAIN-SUFFIX,cnki.com.cn,DIRECT
   - DOMAIN-SUFFIX,ieee.org,DIRECT
@@ -20,12 +20,13 @@ rules:
   - DOMAIN-SUFFIX,copernicus.org,DIRECT
   - DOMAIN-SUFFIX,pubs.acs.org,DIRECT
 
-  # 其他自定义规则。
+  # 其他自定义规则
   - DOMAIN-SUFFIX,appstorrent.ru,DIRECT
   - DOMAIN-KEYWORD,adobe,REJECT
   - DOMAIN-SUFFIX,163.com,DIRECT
   - DOMAIN-SUFFIX,tjupt.org,DIRECT
   - DOMAIN-SUFFIX,xiaohongshu.com,DIRECT
+
   # Web of Science (Clarivate)
   - DOMAIN-SUFFIX,webofscience.com,DIRECT
   - DOMAIN-SUFFIX,webofknowledge.com,DIRECT
